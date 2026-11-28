@@ -6,7 +6,7 @@ and baked RGBA wind/flutter/ID/AO vertex colors.
 
 Usage:
   python examples/stylized_oak.py
-  python scripts/inspect_flora.py dist/StylizedOak.glb --out dist/oak_preview.png --budget 800
+  python scripts/inspect_flora.py output/StylizedOak/StylizedOak.glb --out output/StylizedOak/StylizedOak_preview.png --budget 800
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from scripts.flora_builder import FloraMeshBuilder, generate_space_colonization
 
 
 def build_stylized_oak(
-    output_path: str | Path = "dist/StylizedOak.glb",
+    output_path: str | Path = "output/StylizedOak/StylizedOak.glb",
     trunk_height: float = 1.65,
     crown_center: tuple[float, float, float] = (0.0, 0.0, 2.75),
     crown_radii: tuple[float, float, float] = (1.65, 1.55, 1.15),

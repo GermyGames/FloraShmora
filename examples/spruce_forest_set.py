@@ -439,7 +439,7 @@ def build_spruce_tree(
     return builder.export_glb(output_path, ao_strength=ao_strength)
 
 
-def build_young_spruce(output_path: str | Path = "dist/YoungSpruce.glb", seed: int = 101) -> Path:
+def build_young_spruce(output_path: str | Path = "output/YoungSpruce/YoungSpruce.glb", seed: int = 101) -> Path:
     """Vigorous ~8.6 m young spruce with full low skirt and ascending spire boughs."""
     return build_spruce_tree(
         output_path=output_path,
@@ -466,7 +466,7 @@ def build_young_spruce(output_path: str | Path = "dist/YoungSpruce.glb", seed: i
     )
 
 
-def build_norway_spruce(output_path: str | Path = "dist/NorwaySpruce.glb", seed: int = 202) -> Path:
+def build_norway_spruce(output_path: str | Path = "output/NorwaySpruce/NorwaySpruce.glb", seed: int = 202) -> Path:
     """Classic ~13.6 m forest Norway spruce with sweeping J-curved drooping curtains."""
     return build_spruce_tree(
         output_path=output_path,
@@ -493,7 +493,7 @@ def build_norway_spruce(output_path: str | Path = "dist/NorwaySpruce.glb", seed:
     )
 
 
-def build_old_growth_spruce(output_path: str | Path = "dist/OldGrowthSpruce.glb", seed: int = 303) -> Path:
+def build_old_growth_spruce(output_path: str | Path = "output/OldGrowthSpruce/OldGrowthSpruce.glb", seed: int = 303) -> Path:
     """Weathered ~15.6 m old-growth subalpine spruce with gnarled bole and snow-weighted tiers."""
     return build_spruce_tree(
         output_path=output_path,

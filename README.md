@@ -30,6 +30,7 @@ Centuries-old open-grown broadleaf hero tree built with a 4-order welded skeleto
 ![Grand Old Oak 4-Panel Diagnostic](docs/images/grand_old_oak_preview.png)
 
 - **Metrics:** `14,028 tris` (`Wood: 4,180 | Leaf: 9,848`), `11.56 × 11.01 × 10.01 m`, `min Z = -0.249 m`, `ground_wind_max = 0.000` (`PINNED`), `AO = [0.29, 0.99]`, `Custom NORMAL (mean Nz = +0.26)`
+- **Output:** `output/GrandOldOak/` (`GrandOldOak.glb`, `GrandOldOak_preview.png`)
 - **Run:** `python florashmora.py run examples/grand_old_oak.py --budget 16000`
 
 ---
@@ -46,6 +47,7 @@ Three distinct conifer archetypes built from a parameterized excurrent trunk, sy
 | **`NorwaySpruce`** | `6.85 × 6.50 × 14.10 m` | `14,098` (`Wood: 5,266 \| Leaf: 8,832`) | `cone` (`mean Nz = +0.52`) | Towering forest spruce with J-curved drooping curtains, 2 deadwood stubs, 6 forked roots |
 | **`OldGrowthSpruce`** | `6.87 × 6.86 × 16.09 m` | `14,141` (`Wood: 5,141 \| Leaf: 9,000`) | `cone` (`mean Nz = +0.52`) | Rugged subalpine giant with wind-swayed bole, 4 gnarly lower deadwood stubs, snow-weighted tiers |
 
+- **Output:** `output/YoungSpruce/`, `output/NorwaySpruce/`, `output/OldGrowthSpruce/`
 - **Run:** `python florashmora.py run examples/spruce_forest_set.py --budget 16000`
 
 ---
@@ -62,6 +64,7 @@ Three varied shrub archetypes pairing distinct branching habits and normal proje
 | **`AutumnBurningBush`** | `2.74 × 2.75 × 2.12 m` | `3,637` (`Wood: 857 \| Leaf: 1,136 \| Bloom: 1,644`) | Walnut bark, burgundy-to-scarlet leaves, golden-amber tips | Airy upright open-vase fountain shrub, `mode="ellipsoid"` (`mean Nz = +0.39`) |
 | **`AlpineJuniperBush`** | `2.16 × 2.05 × 0.96 m` | `3,630` (`Wood: 594 \| Leaf: 2,436 \| Bloom: 600`) | Reddish-cedar bark, teal-to-seafoam needles, blue berries | Low sprawling windswept alpine mat (`add_berry_cluster`), `mode="hemisphere"` (`mean Nz = +0.73`) |
 
+- **Output:** `output/AzaleaBlossomBush/`, `output/AutumnBurningBush/`, `output/AlpineJuniperBush/`
 - **Run:** `python florashmora.py run examples/bush_set.py --budget 6000`
 
 ---
@@ -104,7 +107,7 @@ for idx, (pos, tdir) in enumerate(tips):
     builder.add_blossom_rosette(center=(pos[0], pos[1], pos[2] + 0.08), normal_dir=(0.0, 0.0, 1.0), seed=idx)
 
 builder.project_foliage_normals(mode="hemisphere", blend=0.88, up_bias=0.32)
-builder.export_glb("dist/CustomShrub.glb", ao_strength=0.82)
+builder.export_glb("output/CustomShrub/CustomShrub.glb", ao_strength=0.82)
 ```
 
 ---
@@ -158,6 +161,14 @@ FloraShmora/
 ├── florashmora.py                  # Unified CLI entry point (run / inspect / smoke)
 ├── docs/
 │   └── images/                     # Showcase galleries & diagnostic renders for README.md
+├── output/                         # Generated per-item .glb meshes and 4-panel diagnostic previews
+│   ├── GrandOldOak/
+│   ├── YoungSpruce/
+│   ├── NorwaySpruce/
+│   ├── OldGrowthSpruce/
+│   ├── AzaleaBlossomBush/
+│   ├── AutumnBurningBush/
+│   └── AlpineJuniperBush/
 ├── scripts/
 │   ├── flora_builder.py            # L-systems, space colonization, welded tubes, sprays & GLB/PLY baker
 │   └── inspect_flora.py            # 4-panel software rasterizer & triangle-budget auditor

@@ -23,6 +23,7 @@ Generate game-ready botanical trees, shrubs, ferns, flowers, and root networks (
 - `examples/bush_set.py` — 3-style/3-palette shrub set (`AzaleaBlossomBush`, `AutumnBurningBush`, `AlpineJuniperBush`) demonstrating `add_blossom_rosette`, `add_berry_cluster`, `set_palette`, and stylized projected normals.
 - `examples/stylized_oak.py` — Low-poly space-colonization oak tree with flared surface roots and bent-normal icosphere foliage clusters.
 - `examples/phyllotaxis_fern.py` — Golden-angle (`137.508°`) phyllotaxis fern rosette and L-system flowering shrub.
+- `output/` — Tracked per-item asset folders (`output/<ItemName>/<ItemName>.glb` + `<ItemName>_preview.png`).
 
 ---
 
@@ -37,6 +38,7 @@ Follow this exact 5-step loop for every botanical asset:
   - **Shrubs & Ferns:** `2,500–6,000` triangles for full-leaf/blossom/berry shrubs (`add_leaf_spray`, `add_blossom_rosette`, `add_berry_cluster`); `150–450` triangles for ultra-low-poly LOD.
   - **Grass Tufts & Flowers:** `40–300` triangles.
 - Anchor the trunk base at `(0, 0, 0)` and extend surface roots and the subterranean trunk base slightly below `Z = 0` (`-0.05` to `-0.25 m`) so plants never float on sloped terrain.
+- Export each created asset into its own per-item subfolder under `output/` (`output/<ItemName>/<ItemName>.glb`), so `florashmora.py run` writes `<ItemName>_preview.png` beside it and the item folder can be tracked in the repo.
 - Keep the overall canopy X/Y bounds roughly centered over `(0, 0)` (within `~±0.35 m`) so Panel 3's bounding-box mid-plane slices (`X-Z` and `Y-Z`) cleanly bisect the trunk at `Z = 0`.
 
 ### 2. Botanical Architecture, Grounded Root Flare & Foliage Craft
@@ -72,13 +74,13 @@ Every exported mesh bakes four deterministic channels into per-vertex RGBA:
 - **Alpha (`A`):** Baked Ambient Occlusion (`0.22–0.45` inside dense canopy cores and undersides, `0.90–1.0` at outer crown tips; target `ao_strength ≈ 0.80–0.88`, `contrast >= 0.50`). When `add_leaf_spray`, `add_conifer_bough_spray`, `add_blossom_rosette`, or `add_berry_cluster` populates `_foliage_points`, `bake_and_build_mesh` automatically computes volumetric 3D voxel sky-ray transmittance across branches and leaves; `add_foliage_cluster` uses legacy spherical centroid occlusion.
 
 ### 4. Compile & Render Visual Diagnostics
-Execute your generator script and render the 4-panel diagnostic sheet in one command:
+Execute your generator script and render the 4-panel diagnostic sheet alongside the mesh in `output/<ItemName>/`:
 
 ```bash
-# Botanical hero tree (multi-order welded wood + 3D leaf sprays)
+# Botanical hero tree (multi-order welded wood + 3D leaf sprays) -> output/GrandOldOak/
 python florashmora.py run examples/grand_old_oak.py --budget 16000
 
-# Stylized low-poly plant/tree
+# Stylized low-poly plant/tree -> output/<ItemName>/
 python florashmora.py run my_plant.py --budget 800
 ```
 

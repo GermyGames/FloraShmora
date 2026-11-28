@@ -4,5 +4,8 @@ dist/
 *.glb
 *.ply
 *.png
+!output/**/*.glb
+!output/**/*.ply
+!output/**/*.png
 !docs/images/*.png
 .DS_Store

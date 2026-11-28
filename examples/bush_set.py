@@ -6,9 +6,9 @@ blossom/berry accents, volumetric sky-ray AO, projected normals, and embedded
 `florashmora_palette` color metadata.
 
 Generates:
-  1. dist/AzaleaBlossomBush.glb  (Rounded emerald garden dome + coral-rose blossoms)
-  2. dist/AutumnBurningBush.glb  (Upright airy vase shrub + crimson-to-gold autumn foliage)
-  3. dist/AlpineJuniperBush.glb  (Low sprawling alpine juniper + silvery-teal plumes & blue berries)
+  1. output/AzaleaBlossomBush/AzaleaBlossomBush.glb  (Rounded emerald garden dome + coral-rose blossoms)
+  2. output/AutumnBurningBush/AutumnBurningBush.glb  (Upright airy vase shrub + crimson-to-gold autumn foliage)
+  3. output/AlpineJuniperBush/AlpineJuniperBush.glb  (Low sprawling alpine juniper + silvery-teal plumes & blue berries)
 
 Usage:
   python florashmora.py run examples/bush_set.py --budget 6000
@@ -67,7 +67,7 @@ def _build_shrub_roots(
 
 
 def build_azalea_blossom_bush(
-    output_path: str | Path = "dist/AzaleaBlossomBush.glb",
+    output_path: str | Path = "output/AzaleaBlossomBush/AzaleaBlossomBush.glb",
     seed: int = 401,
 ) -> Path:
     """Rounded lush garden azalea mound with glossy emerald leaves and coral-rose blossoms."""
@@ -212,7 +212,7 @@ def build_azalea_blossom_bush(
 
 
 def build_autumn_burning_bush(
-    output_path: str | Path = "dist/AutumnBurningBush.glb",
+    output_path: str | Path = "output/AutumnBurningBush/AutumnBurningBush.glb",
     seed: int = 502,
 ) -> Path:
     """Airy upright vase-shaped burning bush with dark stems and fiery crimson-to-gold autumn foliage."""
@@ -351,7 +351,7 @@ def build_autumn_burning_bush(
 
 
 def build_alpine_juniper_bush(
-    output_path: str | Path = "dist/AlpineJuniperBush.glb",
+    output_path: str | Path = "output/AlpineJuniperBush/AlpineJuniperBush.glb",
     seed: int = 603,
 ) -> Path:
     """Low sprawling windswept alpine juniper with blue-teal conifer plumes and powdery juniper berries."""

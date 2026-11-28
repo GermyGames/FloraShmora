@@ -231,7 +231,7 @@ def _grow_crown_space_colonization(
 
 
 def build_grand_old_oak(
-    output_path: str | Path = "dist/GrandOldOak.glb",
+    output_path: str | Path = "output/GrandOldOak/GrandOldOak.glb",
     seed: int = 42,
 ) -> Path:
     rng = np.random.default_rng(seed)

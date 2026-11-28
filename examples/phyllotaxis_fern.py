@@ -4,12 +4,12 @@ examples/phyllotaxis_fern.py — Golden-angle (137.508°) phyllotaxis fern roset
 and L-system flowering shrub generator using FloraShmora.
 
 Generates:
-  1. dist/PhyllotaxisFern.glb  (22 arched golden-angle fronds, ~260 tris)
-  2. dist/FloweringShrub.glb   (L-system woody stems + foliage + blossom heads, ~340 tris)
+  1. output/PhyllotaxisFern/PhyllotaxisFern.glb  (22 arched golden-angle fronds, ~260 tris)
+  2. output/FloweringShrub/FloweringShrub.glb   (L-system woody stems + foliage + blossom heads, ~340 tris)
 
 Usage:
   python examples/phyllotaxis_fern.py
-  python scripts/inspect_flora.py dist/PhyllotaxisFern.glb --out dist/fern_preview.png --budget 300
+  python scripts/inspect_flora.py output/PhyllotaxisFern/PhyllotaxisFern.glb --out output/PhyllotaxisFern/PhyllotaxisFern_preview.png --budget 300
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from scripts.flora_builder import (
 
 
 def build_phyllotaxis_fern(
-    output_path: str | Path = "dist/PhyllotaxisFern.glb",
+    output_path: str | Path = "output/PhyllotaxisFern/PhyllotaxisFern.glb",
     frond_count: int = 22,
     max_frond_length: float = 0.78,
     max_frond_width: float = 0.17,
@@ -80,7 +80,7 @@ def build_phyllotaxis_fern(
 
 
 def build_flowering_shrub(
-    output_path: str | Path = "dist/FloweringShrub.glb",
+    output_path: str | Path = "output/FloweringShrub/FloweringShrub.glb",
     seed: int = 19,
 ) -> Path:
     skel = generate_lsystem_skeleton(

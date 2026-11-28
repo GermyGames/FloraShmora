@@ -9,7 +9,7 @@ in a single command.
 Usage:
   python florashmora.py run examples/stylized_oak.py --budget 800
   python florashmora.py run examples/phyllotaxis_fern.py --budget 450
-  python florashmora.py inspect dist/StylizedOak.glb --budget 800 --out oak_preview.png
+  python florashmora.py inspect output/StylizedOak/StylizedOak.glb --budget 800 --out oak_preview.png
   python florashmora.py smoke
 """
 
@@ -50,7 +50,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"[FloraShmora] Error: Script not found: {script_path}", file=sys.stderr)
         return 1
 
-    watch_dirs = [REPO_ROOT / "dist", Path.cwd()]
+    watch_dirs = [REPO_ROOT / "output", REPO_ROOT / "dist", Path.cwd()]
     if args.watch_dir:
         watch_dirs.append(args.watch_dir.resolve())
 
@@ -70,7 +70,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     if not produced:
         print(
             "[FloraShmora] Warning: No new or updated .glb/.ply files detected. "
-            "Pass --watch-dir if your script writes outside ./dist or the current directory.",
+            "Pass --watch-dir if your script writes outside ./output, ./dist, or the current directory.",
             file=sys.stderr,
         )
         return 0
